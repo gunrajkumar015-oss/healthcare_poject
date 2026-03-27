@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 col-md-offset-3">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Write Prescription for {{ appointment.patient.username }}</h3>
+                </div>
+                <div class="panel-body">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label>Doctor's Advice & Medication</label>
+                            <textarea name="prescription" class="form-control" rows="10" placeholder="Type dosage, timing, and advice here..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Save and Complete Appointment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

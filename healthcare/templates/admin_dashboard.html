@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h1>Staff Dashboard</h1>
+            <hr>
+        </div>
+        <div class="col-md-4">
+            <div class="well text-center" style="background: #d9edf7;">
+                <h3>{{ total_patients }}</h3>
+                <p>Registered Patients</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="well text-center" style="background: #dff0d8;">
+                <h3>{{ total_appointments }}</h3>
+                <p>Total Bookings</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="well text-center" style="background: #fcf8e3;">
+                <h3>{{ pending_appointments }}</h3>
+                <p>Pending Visits</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

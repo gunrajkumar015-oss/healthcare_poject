@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" id="printableArea">
+    <div class="row">
+        <div class="col-xs-12 text-center">
+            <h1 style="color: #337ab7;">HealthAssist Medical Report</h1>
+            <p>Generated on: {{ report_date }}</p>
+            <hr>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xs-6">
+            <h4><strong>Patient Information</strong></h4>
+            <p><strong>Name:</strong> {{ user.get_full_name }}</p>
+            <p><strong>Age:</strong> {{ profile.age }}</p>
+            <p><strong>Blood Group:</strong> {{ profile.blood_group }}</p>
+        </div>
+        <div class="col-xs-6 text-right">
+            <h4><strong>Medical Status</strong></h4>
+            <p><strong>Allergies:</strong> {{ profile.allergies }}</p>
+            <p><strong>Emergency:</strong> {{ profile.emergency_contact }}</p>
+        </div>
+    </div>
+
+    <div class="row" style="margin-top: 30px;">
+        <div class="col-xs-12">
+            <h4><strong>Appointment History</strong></h4>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Doctor</th>
+                        <th>Symptoms</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appt in appointments %}
+                    <tr>
+                        <td>{{ appt.date }}</td>
+                        <td>Dr. {{ appt.doctor.name }}</td>
+                        <td>
+                        <strong>Symptoms:</strong> {{ appt.symptoms }}<br>
+                        {% if appt.prescription %}
+                            <hr style="margin: 5px 0;">
+                            <strong>Prescription/Advice:</strong><br>
+                            <span class="text-primary">{{ appt.prescription|linebreaks }}</span>
+                            {% endif %}   
+                        </td>                       
+                        <td>{{ appt.status }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="row no-print">
+        <div class="col-xs-12 text-center">
+            <button onclick="window.print();" class="btn btn-primary btn-lg">
+                <span class="glyphicon glyphicon-print"></span> Download PDF / Print
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* This CSS hides the navbar and buttons when printing to PDF */
+    @media print {
+        .no-print, nav, footer {
+            display: none !important;
+        }
+        .container {
+            width: 100%;
+            margin: 0;
+        }
+    }
+</style>
+{% endblock %}

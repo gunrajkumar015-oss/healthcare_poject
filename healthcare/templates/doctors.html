@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Find a Doctor{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Our Specialists</h2>
+            <hr>
+
+            <div class="row" style="margin-bottom: 30px;">
+                <div class="col-md-6 col-md-offset-3">
+                    <form method="GET" action="{% url 'doctor_list' %}">
+                        <div class="input-group">                            
+                            <input type="text" name="q" class="form-control" style="padding:22px;  border:1px solid black; border-right:none;  width:100%; border-radius:30px 0 0 30px;" placeholder="Search by name or specialty..." value="{{ query|default:'' }}">
+                            <div class="input-group-btn">
+                                <button class="form-control" style="background-color:white; width:100px; padding-bottom: 11px; padding: 22px; border:1px solid black; border-radius:0 30px 30px 0;  border-left: none;" type="submit">
+                                    <span class="glyphicon glyphicon-search" style="color: black;"></span> Search
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="row">
+                {% for doctor in doctors %}
+                <div class="col-sm-6 col-md-4">
+                    <div class="thumbnail text-center" style="padding: 20px;">
+                        <span class="glyphicon glyphicon-user" style="font-size: 50px; color: #ccc;"></span>
+                        <div class="caption">
+                            <h3>Dr. {{ doctor.name }}</h3>
+                            <p><span class="label label-info">{{ doctor.specialty }}</span></p>
+                            <p>{{ doctor.bio|truncatechars:100 }}</p>
+                            <p>
+                                <a href="{% url 'book_appointment' %}?doctor_id={{ doctor.id }}" class="btn btn-success" role="button">Book Now</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-xs-12 text-center">
+                    <p class="lead text-muted">No doctors found matching "{{ query }}".</p>
+                    <a href="{% url 'doctor_list' %}" class="btn btn-default">View All Doctors</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

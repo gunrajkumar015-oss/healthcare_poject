@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid" style="padding-top: 20px;">
+    <div class="row">
+        <div class="col-md-12">
+            
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <div class="pull-right">
+                        <button class="btn btn-danger btn-xs" onclick="clearChat()">
+                            <span class="glyphicon glyphicon-trash"></span> Clear
+                        </button>
+                    </div>
+                    <h3 class="panel-title"><span class="glyphicon glyphicon-comment"></span> Assistant</h3>
+                </div>
+                
+                <div class="panel-body" id="chat-box" style="height: 70vh; overflow-y: auto; background-color: #f9f9f9;">
+                    </div>
+
+                <div class="panel-footer">
+                    <div class="input-group input-group-lg">
+                        <input type="text" id="user-input" class="form-control" placeholder="Ask me anything...">
+                        <span class="input-group-btn">
+                            <button class="btn btn-primary" type="button" onclick="sendMessage()">
+                                Send <span class="glyphicon glyphicon-send"></span>
+                            </button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .chat-msg { margin-bottom: 15px; padding: 10px 15px; border-radius: 10px; max-width: 75%; clear: both; position: relative; }
+    .user-msg { background-color: #337ab7; color: white; float: right; border-bottom-right-radius: 2px; }
+    .assistant-msg { background-color: #fff; border: 1px solid #ddd; color: #333; float: left; border-bottom-left-radius: 2px; }
+    
+    /* Timestamp Styling */
+    .chat-time { display: block; font-size: 0.75em; margin-top: 5px; opacity: 0.8; }
+    .user-msg .chat-time { text-align: right; color: #d1ecf1; }
+    .assistant-msg .chat-time { text-align: left; color: #777; }
+
+    .typing { font-style: italic; color: #888; font-size: 0.9em; margin-bottom: 10px; float: left; clear: both; }
+</style>
+
+<script>
+const chatBox = document.getElementById('chat-box');
+const inputField = document.getElementById('user-input');
+
+function getTime() {
+    const now = new Date();
+    return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+function sendMessage() {
+    const message = inputField.value.trim();
+    if (!message) return;
+
+    const time = getTime();
+
+    // 1. Append User Message with Timestamp
+    chatBox.innerHTML += `
+        <div class="chat-msg user-msg">
+            <strong>You:</strong><br>${message}
+            <span class="chat-time">${time}</span>
+        </div>`;
+    
+    inputField.value = '';
+    
+    // 2. Show Typing Indicator
+    const typingId = "typing-" + Date.now();
+    chatBox.innerHTML += `<div id="${typingId}" class="typing"><span class="glyphicon glyphicon-pencil"></span> Assistant is thinking...</div>`;
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // 3. Fetch Call
+    fetch('/chat-assistant/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body: `message=${encodeURIComponent(message)}`
+    })
+    .then(response => response.json())
+    .then(data => {
+        const indicator = document.getElementById(typingId);
+        if (indicator) indicator.remove();
+
+        const replyTime = getTime();
+
+        // 4. Append Assistant Message with Timestamp
+        chatBox.innerHTML += `
+            <div class="chat-msg assistant-msg">
+                <strong>Assistant:</strong><br>${data.reply}
+                <span class="chat-time">${replyTime}</span>
+            </div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    });
+}
+
+function clearChat() {
+    if(confirm("Are you sure?")) chatBox.innerHTML = '';
+}
+
+inputField.addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') sendMessage();
+});
+</script>
+{% endblock %}

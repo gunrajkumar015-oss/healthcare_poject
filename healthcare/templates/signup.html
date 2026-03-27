@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account | HealthAssist{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 col-md-offset-3">
+            <div class="panel panel-primary" style="margin-top: 50px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                <div class="panel-heading">
+                    <h3 class="panel-title text-center">
+                        <span class="glyphicon glyphicon-user"></span> Patient Registration
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <p class="text-muted text-center">Join our health community to manage your medical records.</p>
+                    <hr>
+                    
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                            <label for="first_name" class="control-label">First Name</label>
+                            <input type="text " name="first_name" id="first_name" class="form-control" placeholder="Enter your first name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="last_name" class="control-label">Last Name</label>
+                            <input type="text " name="last_name" id="last_name" class="form-control" placeholder="Enter your last name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="control-label">Email address</label>
+                            <input type="email " name="email" id="email" class="form-control" placeholder="name@example.com.." >
+                        </div>
+                        
+                        {% for field in form %}
+                            <div class="form-group {% if field.errors %}has-error{% endif %}">
+                                <label class="control-label">{{ field.label }}</label>
+                                {{ field }}
+                                
+                                {% if field.help_text %}
+                                    <span class="help-block" style="font-size: 0.8em;">{{ field.help_text }}</span>
+                                {% endif %}
+                                
+                                {% for error in field.errors %}
+                                    <span class="text-danger small">{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-success btn-block btn-lg">
+                                Create My Account
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="panel-footer text-center">
+                    Already have an account? <a href="{% url 'login' %}">Login here</a>
+                </div>
+            </div>
+            
+            <p class="text-center">
+                <a href="{% url 'home' %}" class="text-muted">&larr; Back to Home</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* This ensures Django's auto-generated inputs match Bootstrap 3 style */
+    input[type="text"], 
+    input[type="password"], 
+    input[type="email"], 
+    input[type="number"], 
+    select {
+        display: block;
+        width: 100%;
+        height: 34px;
+        padding: 6px 12px;
+        font-size: 14px;
+        line-height: 1.42857143;
+        color: #555;
+        background-color: #fff;
+        background-image: none;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
+        box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
+        -webkit-transition: border-color ease-in-out .15s,-webkit-box-shadow ease-in-out .15s;
+        -o-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+        transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+    }
+    input:focus {
+        border-color: #66afe9;
+        outline: 0;
+        -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgba(102,175,233,.6);
+        box-shadow: inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgba(102,175,233,.6);
+    }
+</style>
+{% endblock %}

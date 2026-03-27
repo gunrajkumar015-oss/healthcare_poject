@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 style="margin-left:12px;">Book an Appointment</h2>
+<form style="margin-left:12px;" method="POST">
+    {% csrf_token %}
+    <label>Select Doctor:</label>
+    <select name="doctor" class="form-control" required>
+        {% for doctor in doctors %}
+            <option value="{{ doctor.id }}">{{ doctor.name }} - {{ doctor.specialty }}</option>
+        {% endfor %}
+    </select>
+    
+    <label>Date:</label>
+    <input type="date" name="date" class="form-control" required>
+
+    <label>Time:</label>
+    <input type="time" name="time" class="form-control" required>
+    
+    <label>Describe Symptoms:</label>
+    <textarea name="symptoms" class="form-control" required></textarea>
+    
+    <button type="submit" style="margin-top:12px;">Confirm Booking</button>
+</form>
+
+{% endblock content %}

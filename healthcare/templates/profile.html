@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}My Medical Profile{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="panel panel-primary">
+                <div class="panel-body text-center">
+                    <span class="glyphicon glyphicon-user" style="font-size: 80px; color: #337ab7;"></span>
+                    <h3>{{ user.first_name }} {{ user.last_name }}</h3>
+                    <p class="text-muted">@{{ user.username }}</p>
+                    <hr>
+                    <a href="{% url 'edit_profile' %}" class="btn btn-default btn-sm btn-block">Edit Profile</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><span class="glyphicon glyphicon-list-alt"></span> Health Records</h3>
+                </div>
+                <div class="panel-body">
+                    <table class="table table-user-information">
+                        <tbody>
+                            <tr>
+                                <td><strong>Age:</strong></td>
+                                <td>{{ profile.age|default:"Not set" }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Blood Group:</strong></td>
+                                <td><span class="label label-danger">{{ profile.blood_group|default:"Unknown" }}</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Allergies:</strong></td>
+                                <td>{{ profile.allergies|default:"None reported" }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Emergency Contact:</strong></td>
+                                <td>{{ profile.emergency_contact|default:"Not provided" }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Email:</strong></td>
+                                <td>{{ user.email }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div>
+                    <a href="{% url 'medical_report' %}" class="btn btn-info btn-block">
+                            <span class="glyphicon glyphicon-download-alt"></span> Generate Report
+                    </a>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+    
+    <style>
+        /* Custom Styles to enhance the look */
+        .hero-section {
+            background: #007bff;
+            background: linear-gradient(rgba(0, 100, 200, 0.8), rgba(0, 100, 200, 0.8)), url('https://via.placeholder.com/1500x600');
+            background-size: cover;
+            color: white;
+            padding: 80px 0;
+            margin-bottom: 30px;
+        }
+        .service-box {
+            border: 1px solid #ddd;
+            padding: 30px 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            min-height: 250px;
+        }
+        .service-box:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-color: #007bff;
+        }
+        .footer {
+            background-color: #222;
+            color: #ccc;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+    </style>
+
+
+    <div class="hero-section text-center">
+        <div class="container">
+            <h1>Your Health, Our Priority</h1>
+            <p class="lead">Check symptoms, book appointments, and manage your health digitally.</p>
+            <p>
+                <a href="/chat-assistant/" class="btn btn-primary btn-lg">Chat with Assistant</a>
+                <a href="/book-appointment/" class="btn btn-default btn-lg">Book Appointment</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="container" id="services">
+        <div class="row">
+            <div class="col-xs-12 text-center">
+                <h2>Our Services</h2>
+                <hr style="width: 50px; border-top: 3px solid #007bff;">
+                <br>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="service-box">
+                    <span class="glyphicon glyphicon-heart text-primary" style="font-size: 40px;"></span>
+                    <h3>Symptom Checker</h3>
+                    <p>Describe how you feel and receive instant AI-driven health suggestions.</p>
+                    <a href="/chat-assistant/" class="btn btn-link">Try Now &rarr;</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="service-box">
+                    <span class="glyphicon glyphicon-calendar text-primary" style="font-size: 40px;"></span>
+                    <h3>Book Doctor</h3>
+                    <p>Find specialized doctors and schedule your visit in just a few clicks.</p>
+                    <a href="/doctor_list/" class="btn btn-link">Schedule &rarr;</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="service-box">
+                    <span class="glyphicon glyphicon-file text-primary" style="font-size: 40px;"></span>
+                    <h3>Medical Records</h3>
+                    <p>Keep your prescriptions and reports safe and accessible anytime.</p>
+                    <a href="{% url 'medical_report' %}" class="btn btn-link">View Files &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock content %}
+    
