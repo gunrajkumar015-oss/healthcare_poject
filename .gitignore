@@ -7,8 +7,8 @@ ENV/
 static/
 
 db.sqlite3
-staticfiles/
-media/
+
+
 
 
 __pycache__/
