@@ -4,9 +4,9 @@ venv/
 env/
 ENV/
 .venv/
-static/
 
-db.sqlite3
+
+
 
 
 
