@@ -9,7 +9,8 @@ ENV/
 
 
 
-
+media/
+static/
 
 __pycache__/
 *.__pycache__
